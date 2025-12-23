@@ -142,7 +142,7 @@ class _HomeState extends State<Home> {
                       AnimatedBuilder(
                         animation: move,
                         builder: (context, child) {
-                          int currentPage = move.hasClients ? move.page!.round() : 0;
+                          //int currentPage = move.hasClients ? move.page!.round() : 0;
                           return Text(
                             planets[currentIndex].name,
                             style: const TextStyle(
