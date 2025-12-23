@@ -11,6 +11,7 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
   PageController move= PageController();
   PageController move2= PageController();
+  int currentIndex = 0;
 
   void nextPage() {
     move.nextPage(
@@ -102,6 +103,11 @@ class _HomeState extends State<Home> {
                   child: PageView.builder(
                     controller: move,
                     itemCount: planets.length,
+                    onPageChanged: (index) {
+                      setState(() {
+                        currentIndex = index;
+                      });
+                    },
                     itemBuilder: (context, index) {
                       Planet planet = planets[index];
                       return GestureDetector(
@@ -138,13 +144,14 @@ class _HomeState extends State<Home> {
                         builder: (context, child) {
                           int currentPage = move.hasClients ? move.page!.round() : 0;
                           return Text(
-                            planets[currentPage].name,
+                            planets[currentIndex].name,
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),
                           );
+
                         },
                       ),
                       circleButton(Icons.arrow_forward, nextPage),
